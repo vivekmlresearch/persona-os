@@ -41,9 +41,10 @@ try {
     await click("approve");
     await click("replay:0");
     await click("stop");
+    await page.locator('[data-cmd="run"]').waitFor();
     await click("page:7");
     await click("compare");
-    await page.locator("progress").nth(7).waitFor();
+    await page.locator("progress").nth(19).waitFor({ timeout: 20000 });
     await page.locator("header .danger").waitFor({ state: "hidden" });
     await click("page:5");
     await click("toggle:1");

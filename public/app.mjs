@@ -1,3 +1,4 @@
+import { metrics } from "./evaluation/metrics.mjs";
 import icons from "./icons.mjs";
 import { agents as A, workflows as W } from "./agents/catalog.mjs";
 import { execute, policies, pause } from "./orchestration/engine.mjs";
@@ -115,7 +116,16 @@ function graph() {
     const x = 50 + 37 * Math.cos(angle),
       y = 50 + 37 * Math.sin(angle);
     const status = events.findLast((e) => e.agent === a.name)?.status;
-    lines += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="${status === "Done" ? "#21ae95" : "#99b4c6"}" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`;
+    const parents = events.find((e) => e.agent === a.name)?.parents || [
+      "Supervisor",
+    ];
+    for (const parent of parents) {
+      const j = list.findIndex((n) => A[n - 1].name === parent);
+      const theta = (2 * Math.PI * j) / list.length - Math.PI / 2;
+      const sx = j < 0 ? 50 : 50 + 37 * Math.cos(theta),
+        sy = j < 0 ? 50 : 50 + 37 * Math.sin(theta);
+      lines += `<line x1="${sx}" y1="${sy}" x2="${x}" y2="${y}" stroke="${status === "Done" ? "#21ae95" : "#99b4c6"}" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`;
+    }
     nodes += `<button class="node ${status === "Done" ? "done" : status === "Reading" ? "busy" : ""}" style="left:${x}%;top:${y}%" data-cmd="agent:${id}"><i>${icon(id)}</i>${a.name}${status === "Denied" ? " ×" : ""}</button>`;
   });
   return `<div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>${nodes}<button class="node core" style="left:50%;top:50%" data-cmd="page:3"><i>${icon(0)}</i>Supervisor</button></div>`;
@@ -160,7 +170,7 @@ function results() {
         .join("") || "<p>No permitted evidence returned.</p>") +
       row(
         "<small>Read only · Approval unnecessary</small>",
-        btn("Review local save", "review"),
+        row(btn("Run metrics", "metrics"), btn("Review local save", "review")),
       ),
   );
 }
@@ -269,7 +279,7 @@ function content() {
       );
     case 7:
       return box(
-        `<select aria-label="Workflow" id="flow">${options(names(), w)}</select><p>Compare eight policies on the same evidence. Includes synthetic wait time. Coverage measures returned sources.</p>` +
+        `<select aria-label="Workflow" id="flow">${options(names(), w)}</select><p>Compare ${policies.length} policies in your browser. Includes synthetic wait time. Coverage measures returned sources.</p>` +
           btn("Compare policies", "compare", "primary") +
           lab
             .map(
@@ -492,6 +502,12 @@ document.onclick = async (e) => {
       reset();
       break;
     case "review":
+      if (
+        state.pending &&
+        state.pending !== run &&
+        !confirm("Replace pending save?")
+      )
+        return;
       state.pending = run;
       page = 10;
       render();
@@ -505,6 +521,8 @@ document.onclick = async (e) => {
       delete state.pending;
       page = 4;
       break;
+    case "metrics":
+      return details(metrics(run));
     case "forget":
       state.focus = 0;
       break;

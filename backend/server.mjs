@@ -96,6 +96,6 @@ http
     }
   })
   .listen(
-    Number(process.env.PORT || 8080),
+    Number(process.env.PORT || (process.env.CONTAINER ? 8080 : 8791)),
     cloud || process.env.CONTAINER ? "0.0.0.0" : "127.0.0.1",
   );
