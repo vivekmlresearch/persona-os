@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!.dockerignore
+!backend/
+backend/*
+!backend/server.mjs
+!public/
+!public/**
