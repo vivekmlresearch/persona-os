@@ -1,0 +1,7 @@
+{
+  "coverageParallel": 1,
+  "deniedLeaks": 0,
+  "p95EngineMs": 50,
+  "costUSD": 0,
+  "recoveryRate": 1
+}
