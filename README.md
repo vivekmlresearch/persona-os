@@ -1,5 +1,7 @@
 # PersonaOS
 
+Github Pages: https://vivekmlresearch.github.io/persona-os/
+
 [Launch the public demo](https://vivekmlresearch.github.io/persona-os/) · [CI and deployments](https://github.com/vivekmlresearch/persona-os/actions) · [Integration guide](docs/providers.md)
 
 An executable research sandbox for comparing how a supervisor selects and schedules specialists. The browser and Node server share one deterministic engine. All dashboard evidence is synthetic. No sign-in, external writes or model charges are required.
