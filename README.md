@@ -2,6 +2,8 @@
 
 A personal AI operating system for email triage, calendar planning and specialized news briefings.
 
+Watch 48 Sec Demo:- https://vivekmlresearch.github.io/persona-os/showcase/morning-edition.mp4
+
 Github IO: https://vivekmlresearch.github.io/persona-os/
 
 Read Newspaper Here:- https://vivekmlresearch.github.io/persona-os/showcase/sample-newspaper.pdf
