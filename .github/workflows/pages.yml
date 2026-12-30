@@ -18,11 +18,16 @@ jobs:
       - run: node tests/providers.mjs
       - run: npm ci && npx playwright install --with-deps chromium
       - run: node tests/browser.mjs
-      - name: Include sample newspaper and both demos
+      - name: Publish newspaper samples and demo videos
         run: |
-          mkdir -p public/showcase
+          mkdir -p public/showcase public/docs/demo
           cp docs/images/page-{1,2,3}.png docs/images/sample-newspaper.pdf docs/images/playground-demo.mp4 public/showcase/
-          cp docs/demo/morning-edition.{jpg,mp4} public/showcase/
+          cp docs/demo/morning-edition.jpg public/showcase/
+          for video in docs/demo/*.[mM][pP]4; do
+            [ -f "$video" ] || continue
+            cp "$video" public/showcase/
+            cp "$video" public/docs/demo/
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
