@@ -12,7 +12,7 @@ Read Newspaper Here:- https://vivekmlresearch.github.io/persona-os/showcase/samp
 
 [![Test and publish](https://github.com/vivekmlresearch/persona-os/actions/workflows/pages.yml/badge.svg)](https://github.com/vivekmlresearch/persona-os/actions/workflows/pages.yml) ![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-356635) ![Python 3.12](https://img.shields.io/badge/Python-3.12-306998) ![Local and hybrid](https://img.shields.io/badge/Inference-local%20%2B%20hybrid-00796b)
 
-[Watch the walkthrough](#inbox-and-calendar) · [Try the demo](https://vivekmlresearch.github.io/persona-os/) · [Read The AI Review](docs/images/sample-newspaper.pdf) · [Run locally](#getting-started) · [See screenshots](#demo-and-screenshots)
+[Watch the 48-second demo](https://vivekmlresearch.github.io/persona-os/showcase/morning-edition.mp4) · [Try the demo](https://vivekmlresearch.github.io/persona-os/) · [Read The AI Review](docs/images/sample-newspaper.pdf) · [Run locally](#getting-started) · [See screenshots](#demo-and-screenshots)
 
 ## Why PersonaOS
 
@@ -223,6 +223,14 @@ For a first newspaper, load Gemma and open **Agent Playground → AI newspaper �
 | Longer term | Scheduled briefings, encrypted archives and tested cloud recovery | How should background jobs handle expired grants and sensitive context? |
 
 ## Demo and screenshots
+
+### The Morning Edition
+
+[![Watch PersonaOS — The Morning Edition, a 48-second video](docs/demo/morning-edition.jpg)](https://vivekmlresearch.github.io/persona-os/showcase/morning-edition.mp4)
+
+**[▶ Watch The Morning Edition](https://vivekmlresearch.github.io/persona-os/showcase/morning-edition.mp4)** · 48 seconds · 1080p · [MP4 on GitHub](docs/demo/morning-edition.mp4)
+
+See how a three-page AI newspaper turns research into product decisions, then follow a sample inbox and calendar review. The closing sequence shows how Gemma runs locally and where Google Cloud services fit.
 
 [Explore the interactive demo](https://vivekmlresearch.github.io/persona-os/) with sample workflows. Live connectors, personal memory, model comparison and newspaper generation require the local app.
 

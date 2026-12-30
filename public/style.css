@@ -801,3 +801,17 @@ progress {
     gap: 6px;
   }
 }
+
+#morning-edition {
+  max-width: 1100px;
+  margin: 32px auto;
+  scroll-margin-top: 96px;
+}
+#morning-edition video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #0c2330;
+  border-radius: 10px;
+  margin: 16px 0;
+}

@@ -9,7 +9,7 @@ export function demoHome() {
 <div class="promptBar"><select id="scenarioPicker" aria-label="Sample workflow"></select><button type="button" data-cmd="page:2">All workflows →</button></div>
 </div>
 <button class="primary" type="submit">Run request</button>
-<div class="shortcuts"><button type="button" data-example="0">Morning briefing</button><button type="button" data-example="1">Prepare for a meeting</button><button type="button" data-example="5">Review a release</button></div>
+<div class="shortcuts"><a href="#morning-edition">Watch demo · 48 s ↓</a><button type="button" data-example="0">Morning briefing</button><button type="button" data-example="1">Prepare for a meeting</button><button type="button" data-example="5">Review a release</button></div>
 <small>Runs sample workflows in this browser. No account access or live model. <a href="${repo}#getting-started">Run locally with your data ↗</a></small>
 </div>
 </form></div>
@@ -27,7 +27,11 @@ export function demoHome() {
 <a href="${repo}#local-model-benchmarking">See methodology ↗</a>
 <hr><a href="./showcase/playground-demo.mp4">Watch email and calendar demo · 14 s ↗</a>
 </section>
-</div></div>`;
+</div>
+<section id="morning-edition"><h2>PersonaOS · The Morning Edition</h2>
+<p>A morning briefing, inbox triage and calendar review in 48 seconds.</p>
+<video controls playsinline preload="none" aria-label="PersonaOS morning walkthrough with music" poster="./showcase/morning-edition.jpg" src="./showcase/morning-edition.mp4"></video>
+<a href="./showcase/morning-edition.mp4">Open video · 1080p MP4 ↗</a></section></div>`;
 }
 export function bindDemo(workflows, run) {
   const prompt = document.querySelector("#demoQuestion"),
