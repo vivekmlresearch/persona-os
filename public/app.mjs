@@ -1,3 +1,7 @@
+import { mount, api } from "./playground.mjs";
+import { showActivity } from "./activity.mjs";
+import { licenses } from "./licenses.mjs";
+import { mountMemory } from "./memory.mjs";
 import { metrics } from "./evaluation/metrics.mjs";
 import icons from "./icons.mjs";
 import { agents as A, workflows as W } from "./agents/catalog.mjs";
@@ -58,7 +62,8 @@ let state = JSON.parse(
   events = [],
   lab = [],
   custom = [],
-  mode = "Browser demo";
+  mode = "Browser demo",
+  live = false;
 async function dispatch(ids, policy, options) {
   if (mode === "Browser demo") return execute(ids, policy, options);
   const { disabled, focus, signal, emit } = options;
@@ -175,6 +180,8 @@ function results() {
   );
 }
 function content() {
+  if (page === 13) return licenses();
+  if (live && (page === 12 || page === 6)) return '<div id="playground"></div>';
   switch (page) {
     case 0:
     case 1:
@@ -289,9 +296,12 @@ function content() {
             .join(""),
       );
     case 8:
-      return box(
-        `<h3>Remember a priority</h3><p>Give this agent three extra ranking points in future runs on this browser.</p><select id="focus">${options(["No preference", ...A.map((a) => a.name)], state.focus)}</select>` +
-          btn("Forget preference", "forget"),
+      return (
+        (live ? '<div id="personal"></div>' : "") +
+        box(
+          `<h3>Remember a priority</h3><p>Give this agent three extra ranking points in future runs on this browser.</p><select id="focus">${options(["No preference", ...A.map((a) => a.name)], state.focus)}</select>` +
+            btn("Forget preference", "forget"),
+        )
       );
     case 10:
       return box(
@@ -344,18 +354,40 @@ function render() {
               5: "<small>Intelligence</small>",
               9: "<small>Control</small>",
             })[i] || "") +
+            (live && i === 0
+              ? btn(
+                  ico("FlaskConical") + "Agent Playground",
+                  "page:12",
+                  page === 12 ? "active" : "",
+                )
+              : "") +
             btn(ico(glyph[i]) + n, "page:" + i, i === page ? "active" : ""),
         )
-        .join(""),
+        .join("") +
+      btn(
+        ico("FileCheck") + "License & technology",
+        "page:13",
+        page === 13 ? "active" : "",
+      ),
   );
   html(
     "header",
     '<button id="menu" data-cmd="menu" aria-label="Navigation">' +
       ico("Menu") +
       "</button>Workspace / " +
-      pages[page] +
+      (page === 12
+        ? "Agent Playground"
+        : page === 13
+          ? "License & technology"
+          : pages[page]) +
       row(
-        tag("● " + mode + " · Synthetic"),
+        tag(
+          "● " +
+            mode +
+            (live && [6, 8, 12].includes(page)
+              ? " · Live sources"
+              : " · Synthetic"),
+        ) + (live ? '<a href="/connect">Connect Apps</a>' : ""),
         (controller ? btn("Stop", "stop", "danger") : "") +
           btn(ico(state.dark ? "Sun" : "Moon") + " Theme", "theme"),
       ),
@@ -363,25 +395,42 @@ function render() {
   html(
     "article",
     "<h1>" +
-      pages[page] +
+      (page === 12
+        ? "Agent Playground"
+        : page === 13
+          ? "License & technology"
+          : pages[page]) +
       "</h1><p>" +
       [
         "Coordinate agents and inspect their work.",
         "Select an agent to inspect its evidence.",
         "Choose a scenario or assemble your own team.",
         "Inspect tool calls, dependencies and outputs.",
-        "Replay approved traces without running tools.",
+        "Inspect stored results and replay workflow traces without calling tools.",
         "Inspect capabilities and control access.",
-        "All sources use offline sample records.",
+        live
+          ? "Manage live connections for Agent Playground. Sample workflows remain separate."
+          : "All sources use offline sample records.",
         "Compare orchestration strategies.",
-        "Manage your local preferences.",
+        live
+          ? "Your local profile, long-term memories and daily conversation audit."
+          : "Manage your local preferences.",
         "Control access to synthetic records.",
         "Review local persistence requests.",
         "Personalize this device.",
+        "Use live sources or a reasoning model. Conversations are saved locally under Memory.",
+        "Model licenses, development tools and external services used by PersonaOS.",
       ][page] +
       "</p><br>" +
+      (live && [3, 4].includes(page)
+        ? '<section id="activity"></section><br>'
+        : "") +
       content(),
   );
+  if ($("#playground")) mount($("#playground"), page === 6);
+  document.body.classList.toggle("play-home", live && page === 12);
+  if ($("#personal")) mountMemory($("#personal"));
+  if ($("#activity")) showActivity($("#activity"), page === 3, details);
 }
 
 function refresh() {
@@ -431,6 +480,14 @@ async function play(replay) {
     render();
   }
 }
+async function logAction(kind, payload) {
+  if (!live) return;
+  try {
+    await api({ action: "log", kind, payload });
+  } catch {
+    modal("The local audit record could not be written. Check storage.");
+  }
+}
 document.onchange = (e) => {
   if (controller) {
     render();
@@ -448,6 +505,7 @@ document.onchange = (e) => {
       break;
     case "focus":
       state.focus = v;
+      logAction("focus", { agent: v });
       const { pending, ...prefs } = state;
       localStorage.persona = JSON.stringify(prefs);
       break;
@@ -472,6 +530,12 @@ document.onclick = async (e) => {
     case "close":
       return $("dialog").close();
     case "page":
+      if (live)
+        history.replaceState(
+          null,
+          "",
+          id === 12 ? "/#playground" : id === 8 ? "/#memory" : "/",
+        );
       page = id;
       $("aside").classList.remove("open");
       break;
@@ -496,6 +560,7 @@ document.onclick = async (e) => {
     case "event":
       return details(events[id]);
     case "toggle":
+      logAction("toggle", { agent: id, enabled: state.disabled.includes(id) });
       state.disabled = state.disabled.includes(id)
         ? state.disabled.filter((x) => x !== id)
         : [...state.disabled, id];
@@ -513,27 +578,41 @@ document.onclick = async (e) => {
       render();
       return;
     case "approve":
+      await logAction("approve", { run: state.pending.run });
       state.history = [
         state.pending,
         ...state.history.filter((r) => r.run !== state.pending.run),
       ].slice(0, 20);
     case "reject":
+      if (key === "reject")
+        await logAction("reject", { run: state.pending?.run });
       delete state.pending;
       page = 4;
       break;
     case "metrics":
       return details(metrics(run));
     case "forget":
+      logAction("forget", { preference: "focus" });
       state.focus = 0;
       break;
     case "clear":
       if (confirm("Clear approved history and settings?")) {
+        await logAction("clear", { scope: "browser only" });
         localStorage.removeItem("persona");
         location.reload();
       }
       return;
+    case "archive":
     case "replay": {
-      const r = state.history[id];
+      const saved =
+        key === "archive" ? await api({ action: "activity", seq: id }) : null;
+      if (
+        saved &&
+        (saved.category !== "Workflow" || saved.status !== "Complete")
+      )
+        return;
+      const r = saved ? saved.payload : state.history[id];
+      if (live) logAction(key, { run: r.run });
       w = W.findIndex((a) => a.name === r.name);
       if (w < 0) {
         custom = r.ids;
@@ -585,6 +664,15 @@ document.onclick = async (e) => {
       } catch (e) {
         if (!controller.signal.aborted) throw e;
       } finally {
+        await logAction("compare", {
+          workflow: name(),
+          results: lab.map((x) => ({
+            policy: x.policy,
+            ms: x.ms,
+            coverage: x.coverage,
+            events: x.events,
+          })),
+        });
         controller = null;
         render();
       }
@@ -605,6 +693,10 @@ if (
     .then((r) => r.json())
     .then((info) => {
       mode = info.mode;
+      live = info.playground && location.hostname === "127.0.0.1";
+      if (live && (!location.hash || location.hash === "#playground"))
+        page = 12;
+      if (live && location.hash === "#memory") page = 8;
       render();
     })
     .catch(() => {});

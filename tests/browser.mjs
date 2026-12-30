@@ -1,10 +1,26 @@
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
-const server = spawn(process.execPath, ["backend/server.mjs"], {
-  env: { ...process.env, PORT: "8197" },
-  stdio: "inherit",
-});
+import { cp, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const dir = await mkdtemp(join(tmpdir(), "persona-browser-"));
+for (const name of ["public", "backend", "connectors"])
+  await cp(name, join(dir, name), { recursive: true });
+const launch = () =>
+  spawn(process.execPath, ["backend/server.mjs"], {
+    cwd: dir,
+    env: { ...process.env, PORT: "8197" },
+    stdio: "inherit",
+  });
+let server = launch();
+async function stop() {
+  if (server.exitCode === null && server.signalCode === null)
+    await new Promise((resolve) => {
+      server.once("exit", resolve);
+      server.kill();
+    });
+}
 let browser;
 try {
   browser = await chromium.launch(
@@ -28,6 +44,12 @@ try {
   for (const offline of [false, true]) {
     if (offline) await page.route("**/api/**", (r) => r.abort());
     await page.goto(url);
+    if (!offline) {
+      await page.locator("#brain").waitFor();
+      await click("page:13");
+      await page.getByText("Gemma 4 E2B", { exact: true }).waitFor();
+      await click("page:0");
+    }
     await page
       .getByText(offline ? "Browser demo · Synthetic" : "Local · Synthetic", {
         exact: false,
@@ -55,6 +77,35 @@ try {
     await page.getByText("Mail · Denied").waitFor();
     await page.evaluate(() => localStorage.clear());
   }
+  await stop();
+  server = launch();
+  const clean = await browser.newPage();
+  clean.setDefaultTimeout(10000);
+  for (let i = 0; i < 15; i++) {
+    try {
+      await fetch(url + "api/health");
+      break;
+    } catch {
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+  await clean.goto(url);
+  await clean.locator("#brain").waitFor();
+  await clean.click('aside [data-cmd="page:3"]');
+  await clean
+    .locator("#activity .item")
+    .filter({ hasText: "Workflow" })
+    .first()
+    .getByText("Inspect trace")
+    .click();
+  await clean.locator("dialog pre").filter({ hasText: "Denied" }).waitFor();
+  await clean.locator('dialog [data-cmd="close"]').click();
+  await clean.click('aside [data-cmd="page:4"]');
+  await clean.locator('#activity [data-cmd^="archive:"]').first().click();
+  await clean.getByText("Priority brief").waitFor();
+  console.log(
+    "Workflow trace, history and replay survived a process restart and clean browser.",
+  );
   assert.equal(errors.length, 0);
   const bad = await fetch(url + "api/run", {
     method: "POST",
@@ -65,5 +116,6 @@ try {
   console.log("Local API and static browser checks passed");
 } finally {
   await browser?.close();
-  server.kill();
+  await stop();
+  await rm(dir, { recursive: true, force: true });
 }

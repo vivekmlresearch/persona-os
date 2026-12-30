@@ -371,3 +371,361 @@ progress {
     padding: 12px;
   }
 }
+#supervisor {
+  margin-bottom: 18px;
+}
+#supervisor a {
+  color: var(--accent);
+}
+#supervisor .excerpt {
+  overflow-wrap: anywhere;
+}
+#supervisor #grant form {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#supervisor #grant p {
+  flex: 1 1 300px;
+}
+#supervisor #outcome:not(:empty) {
+  margin-top: 16px;
+}
+.pg-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 2fr) minmax(0, 3fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+#playground label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0;
+}
+#playground :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font: inherit;
+  font-weight: 400;
+  padding: 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+#playground textarea {
+  resize: vertical;
+}
+#playground summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#playground :is(section, p) {
+  overflow-wrap: anywhere;
+}
+#playground p {
+  margin: 10px 0;
+}
+#playground h3 {
+  margin: 0;
+}
+#playground .row {
+  margin-bottom: 14px;
+}
+#playground .pg-head {
+  margin-top: 24px;
+}
+#playground button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+#results {
+  margin-top: 16px;
+  max-height: 510px;
+  overflow: auto;
+}
+.excerpt {
+  white-space: pre-wrap;
+}
+.record {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.signal {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.signal.yes {
+  color: #096038;
+  background: #dcfce7;
+}
+.signal.off {
+  color: #42536b;
+  background: #edf1f7;
+}
+.signal.warn {
+  color: #864400;
+  background: #ffefce;
+}
+.signal.bad {
+  color: #a42229;
+  background: #ffe1e1;
+}
+@media (max-width: 860px) {
+  .pg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#personal label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0;
+}
+#personal :is(input, select, textarea) {
+  display: block;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 10px;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font: inherit;
+  font-weight: 400;
+}
+#personal .record,
+#personal .facts,
+#personal #matches {
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow: auto;
+}
+#personal .facts {
+  margin-top: 14px;
+}
+#playground input[type="checkbox"] {
+  display: inline;
+  width: auto;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+#playground [hidden] {
+  display: none;
+}
+#readTools {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#personal section {
+  min-width: 0;
+}
+.play-home article > h1,
+.play-home article > p,
+.play-home article > br {
+  display: none;
+}
+.play-home article {
+  max-width: 1320px;
+}
+#playground #supervisor {
+  background: transparent;
+  border: none;
+  padding: 0 0 8px;
+}
+.hero {
+  text-align: center;
+  max-width: 800px;
+  margin: clamp(24px, 5vh, 70px) auto 18px;
+}
+.hero h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -0.045em;
+  margin-bottom: 24px;
+  font-weight: 650;
+}
+.hero h1 span {
+  color: var(--accent);
+}
+.promptBox {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 22px #152c4610;
+  border-radius: 25px;
+  padding: 14px 18px;
+}
+.promptBox:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 5px 24px #04847917;
+}
+#playground .promptBox textarea {
+  padding: 5px;
+  border: none;
+  margin: 0;
+  outline: none;
+  background: none;
+  resize: vertical;
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 68px;
+}
+.promptBar,
+.shortcuts,
+#supervisor #grant form,
+.run-score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  align-items: center;
+}
+.promptBar {
+  justify-content: space-between;
+}
+#playground #brain {
+  width: auto;
+  max-width: 100%;
+  background: var(--wash);
+  color: var(--accent);
+  border: none;
+  border-radius: 20px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+#route button:not(.primary),
+#grant button {
+  background: transparent;
+  border-color: transparent;
+  font-size: 13px;
+  color: var(--accent);
+  padding: 6px 9px;
+}
+#route button:hover:not(.primary),
+#grant button:hover {
+  background: var(--wash);
+}
+#route button.primary {
+  margin: 20px auto 12px;
+  min-width: 175px;
+  font-size: 16px;
+  padding: 13px 28px;
+  border-radius: 25px;
+}
+.hero small {
+  margin-top: 12px;
+  display: block;
+}
+#preferences,
+#supervisor #grant {
+  text-align: center;
+  max-width: 800px;
+  margin: 10px auto;
+}
+#preferences[open] {
+  text-align: left;
+  background: var(--paper);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#preferences fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#supervisor #grant p {
+  display: none;
+}
+#supervisor #grant form {
+  justify-content: center;
+}
+#outcome:not(:empty) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px 24px;
+  border-radius: 16px;
+}
+#performance,
+#press {
+  margin-bottom: 18px;
+}
+#performance details,
+#press details {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.metric-scroll {
+  overflow-x: auto;
+}
+.metric-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.metric-scroll :is(th, td) {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 8px;
+  white-space: nowrap;
+}
+.metric-scroll :is(th, td):first-child {
+  text-align: left;
+  max-width: 260px;
+  min-width: 155px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.metric-scroll th {
+  background: var(--bg);
+  color: var(--muted);
+}
+.metric-scroll small,
+#press small {
+  display: block;
+  color: var(--muted);
+}
+.run-score {
+  background: var(--wash);
+  padding: 13px 15px;
+  border-radius: 13px;
+  gap: 15px;
+  margin: 10px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#press {
+  border-top: 4px solid var(--accent);
+}
+#press h2 {
+  font: 700 32px Georgia;
+  margin: 3px 0;
+}
+#issues {
+  max-height: 330px;
+  overflow: auto;
+}
+@media (max-width: 650px) {
+  .hero {
+    margin-top: 12px;
+  }
+  .promptBar,
+  .shortcuts {
+    justify-content: center;
+  }
+  .hero h1 {
+    margin-bottom: 15px;
+  }
+  #playground .promptBox textarea {
+    font-size: 16px;
+  }
+  .promptBox {
+    padding: 10px;
+  }
+}

@@ -3,3 +3,16 @@ node_modules/
 *.log
 __pycache__/
 .local/
+
+# Local credentials, personal data and exported issues
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+client_secret*.json
+*credentials*.json
+*service-account*.json
+token*.json
+/Newspaper-*.pdf

@@ -45,7 +45,12 @@ export const profiles = {
     "results",
   ],
 };
-export async function read(source, env = process.env, request = fetch) {
+export async function read(
+  source,
+  env = process.env,
+  request = fetch,
+  allowEmpty = false,
+) {
   if (!Object.hasOwn(profiles, source)) throw Error("Unsupported service");
   const [key, url, path] = profiles[source],
     token = key && env[key];
@@ -62,6 +67,13 @@ export async function read(source, env = process.env, request = fetch) {
   if (!res.ok) throw Error("Provider HTTP " + res.status);
   const body = await res.json();
   const rows = path ? path.split(".").reduce((obj, k) => obj?.[k], body) : body;
+  if (
+    allowEmpty &&
+    source === "Gmail" &&
+    rows === undefined &&
+    body.resultSizeEstimate === 0
+  )
+    return { source, sampleCount: 0, checkedAt: new Date().toISOString() };
   if (!Array.isArray(rows)) throw Error("Missing result list");
   return {
     source,
