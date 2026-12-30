@@ -2,6 +2,8 @@
 
 A personal AI operating system for email triage, calendar planning and specialized news briefings.
 
+Github IO: https://vivekmlresearch.github.io/persona-os/
+
 [![Test and publish](https://github.com/vivekmlresearch/persona-os/actions/workflows/pages.yml/badge.svg)](https://github.com/vivekmlresearch/persona-os/actions/workflows/pages.yml) ![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-356635) ![Python 3.12](https://img.shields.io/badge/Python-3.12-306998) ![Local and hybrid](https://img.shields.io/badge/Inference-local%20%2B%20hybrid-00796b)
 
 [Watch the walkthrough](#inbox-and-calendar) · [Try the demo](https://vivekmlresearch.github.io/persona-os/) · [Read The AI Review](docs/images/sample-newspaper.pdf) · [Run locally](#getting-started) · [See screenshots](#demo-and-screenshots)
@@ -256,7 +258,7 @@ The generator looks for recent OpenAlex records, Hugging Face Daily Papers and l
 
 [View the Command center](dashboard.png) · [Run the interactive demo](https://vivekmlresearch.github.io/persona-os/)
 
-## Lessons learned
+## Design Decisions
 
 - **Separate retrieval from reasoning.** A model can explain a paper once the search provider establishes its title, link and publication date. That division makes a dated request easier to verify.
 - **Measure the wait the user experiences.** In the recorded Phi run, total time exceeded model-call time by 28.5 seconds. Tracking both exposes overhead that tokens per second misses.
