@@ -1,3 +1,4 @@
+import { demoHome, bindDemo } from "./demo.mjs";
 import { mount, api } from "./playground.mjs";
 import { showActivity } from "./activity.mjs";
 import { licenses } from "./licenses.mjs";
@@ -51,10 +52,13 @@ const grid = (items) =>
   '<div class="grid">' + items.map(box).join("") + "</div>";
 const row = (a, b) => `<div class="row">${a}${b}</div>`;
 const empty = "<p>Run a workflow to see results here.</p>";
+const checkServer =
+  ["localhost", "127.0.0.1"].includes(location.hostname) ||
+  location.hostname.endsWith(".run.app");
 let state = JSON.parse(
     localStorage.persona || '{"disabled":[],"history":[],"focus":0}',
   ),
-  page = 0,
+  page = checkServer ? 0 : 12,
   w = 0,
   p = 2,
   run,
@@ -181,6 +185,7 @@ function results() {
 }
 function content() {
   if (page === 13) return licenses();
+  if (!live && page === 12) return demoHome();
   if (live && (page === 12 || page === 6)) return '<div id="playground"></div>';
   switch (page) {
     case 0:
@@ -354,7 +359,7 @@ function render() {
               5: "<small>Intelligence</small>",
               9: "<small>Control</small>",
             })[i] || "") +
-            (live && i === 0
+            (i === 0
               ? btn(
                   ico("FlaskConical") + "Agent Playground",
                   "page:12",
@@ -427,8 +432,16 @@ function render() {
         : "") +
       content(),
   );
-  if ($("#playground")) mount($("#playground"), page === 6);
-  document.body.classList.toggle("play-home", live && page === 12);
+  if ($("#demoQuestion"))
+    bindDemo(W, (index) => {
+      if (!controller) {
+        w = index;
+        window.scrollTo(0, 0);
+        play();
+      }
+    });
+  else if ($("#playground")) mount($("#playground"), page === 6);
+  document.body.classList.toggle("play-home", page === 12);
   if ($("#personal")) mountMemory($("#personal"));
   if ($("#activity")) showActivity($("#activity"), page === 3, details);
 }
@@ -685,19 +698,20 @@ document.onclick = async (e) => {
   window.scrollTo(0, 0);
 };
 render();
-if (
-  ["localhost", "127.0.0.1"].includes(location.hostname) ||
-  location.hostname.endsWith(".run.app")
-) {
+if (checkServer) {
   fetch("./api/health")
     .then((r) => r.json())
     .then((info) => {
       mode = info.mode;
       live = info.playground && location.hostname === "127.0.0.1";
+
       if (live && (!location.hash || location.hash === "#playground"))
         page = 12;
       if (live && location.hash === "#memory") page = 8;
       render();
     })
-    .catch(() => {});
+    .catch(() => {
+      page = 12;
+      render();
+    });
 }

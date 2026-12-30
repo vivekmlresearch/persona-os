@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,13 +18,17 @@ jobs:
       - run: node tests/providers.mjs
       - run: npm ci && npx playwright install --with-deps chromium
       - run: node tests/browser.mjs
+      - name: Include public sample edition and walkthrough
+        run: |
+          mkdir -p public/showcase
+          cp docs/images/page-{1,2,3}.png docs/images/sample-newspaper.pdf docs/images/playground-demo.mp4 public/showcase/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
   publish:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write

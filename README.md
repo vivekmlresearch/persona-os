@@ -157,6 +157,8 @@ Browser tests cover desktop and mobile layouts, database persistence, permission
 
 ### Deployment
 
+The public Playground matches keywords to one of 15 sample workflows. The dropdown shows the scenario before execution. Newspaper pages, the walkthrough and measured comparison results are read-only examples.
+
 GitHub Pages uses [Actions](.github/workflows/pages.yml) to test and upload only public/ on main. Select GitHub Actions as the Pages source in a fork. If a run fails inspect the test job before retrying. Relative assets support repository subpaths.
 
 For containers use `docker build -t persona-os .` then `docker run --rm -p 127.0.0.1:8791:8080 persona-os`. Use the [Cloud Run deployment script](infrastructure/deploy.sh) from the repo root with an explicit project and region. It requires gcloud authentication, enabled Cloud Run, Artifact Registry and Cloud Build services, billing and deployment permissions. Review [source deployment prerequisites](https://cloud.google.com/run/docs/deploying-source-code) and [regions](https://cloud.google.com/run/docs/locations). Run `sh infrastructure/deploy.sh PROJECT REGION` then `gcloud run services proxy persona-os --project PROJECT --region REGION --port 8791` with the local server stopped. The private service serves its own UI. Pages stays isolated. Minimum instances zero, maximum three requested, concurrency 16. Budget for build minutes, stored images, CPU, memory, requests, logging and egress using [Cloud Run pricing](https://cloud.google.com/run/pricing). Scaling limits cannot guarantee a billing cap.

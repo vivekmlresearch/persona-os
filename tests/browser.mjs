@@ -55,7 +55,15 @@ try {
         exact: false,
       })
       .waitFor();
-    await click("run");
+    if (offline) {
+      await page.locator("#demoQuestion").fill("prepare for a meeting");
+      assert.equal(
+        await page.locator("#scenarioPicker").inputValue(),
+        "Meeting preparation",
+      );
+      await page.locator('[data-example="0"]').click();
+      await page.locator("#route button.primary").click();
+    } else await click("run");
     await page.getByText("Priority brief").waitFor();
     if (!offline && process.env.CAPTURE)
       await page.screenshot({ path: "dashboard.png" });
