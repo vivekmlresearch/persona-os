@@ -3,6 +3,11 @@
 A personal AI operating system for email triage, calendar planning and specialized news briefings.
 
 Github IO: https://vivekmlresearch.github.io/persona-os/
+Read The Newspaper:- https://vivekmlresearch.github.io/persona-os/showcase/sample-newspaper.pdf
+
+**Google technology stack:** Gemini for cloud-based AI reasoning, Gemma 4 for local inference, and Google OAuth 2.0 for secure integration with Gmail, Calendar, Drive, Tasks and YouTube APIs.
+
+**Google Cloud Platform (GCP):** Firestore for optional cloud storage, Cloud Storage for newspaper archiving, and Cloud Run for scalable deployment of the workflow sandbox.
 
 [![Test and publish](https://github.com/vivekmlresearch/persona-os/actions/workflows/pages.yml/badge.svg)](https://github.com/vivekmlresearch/persona-os/actions/workflows/pages.yml) ![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-356635) ![Python 3.12](https://img.shields.io/badge/Python-3.12-306998) ![Local and hybrid](https://img.shields.io/badge/Inference-local%20%2B%20hybrid-00796b)
 
